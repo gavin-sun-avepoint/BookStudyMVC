@@ -1,0 +1,73 @@
+﻿<section class="hero">
+    <div class="hero__content">
+        <span class="eyebrow">ASP.NET Core MVC + Web API</span>
+        <h1>图书管理系统</h1>
+        <p class="hero__lead">单体 MVC 架构，前后台不分离。页面基于 HTML、CSS、JavaScript，业务接口基于 JWT 认证和角色授权。</p>
+        <div class="hero__actions" id="quick-links">
+            <a class="button button--secondary" href="/Dashboard/Admin">管理员工作台</a>
+            <a class="button button--ghost" href="/Dashboard/Student">学生中心</a>
+        </div>
+        <div class="hero__tips">
+            <div>
+                <strong>演示管理员</strong>
+                <span>账号：admin</span>
+                <span>密码：Admin123!</span>
+            </div>
+            <div>
+                <strong>演示学生</strong>
+                <span>账号：S1001</span>
+                <span>密码：Student123!</span>
+            </div>
+        </div>
+    </div>
+    <div class="hero__panel card-panel">
+        <h2>登录</h2>
+        <p>选择身份后登录，前端会把 JWT 保存在浏览器本地，并在后续请求中自动带上。</p>
+        <form id="login-form" class="stack-form">
+            <label>
+                <span>身份</span>
+                <select name="role">
+                    <option value="Admin">管理员</option>
+                    <option value="Student">学生</option>
+                </select>
+            </label>
+            <label>
+                <span>账号</span>
+                <input type="text" name="account" placeholder="管理员用户名或学生学号" required />
+            </label>
+            <label>
+                <span>密码</span>
+                <input type="password" name="password" placeholder="请输入密码" required />
+            </label>
+            <button class="button" type="submit">获取访问令牌</button>
+            <p class="status-text" id="login-status"></p>
+        </form>
+    </div>
+</section>
+
+<section class="feature-grid">
+    <article class="card-panel">
+        <h3>管理员能力</h3>
+        <ul class="simple-list">
+            <li>新增图书并维护库存信息</li>
+            <li>创建和编辑学生资料</li>
+            <li>登记借阅记录并办理归还</li>
+        </ul>
+    </article>
+    <article class="card-panel">
+        <h3>学生能力</h3>
+        <ul class="simple-list">
+            <li>查看个人资料</li>
+            <li>编辑联系方式和院系信息</li>
+            <li>查看本人借阅记录和馆藏</li>
+        </ul>
+    </article>
+    <article class="card-panel">
+        <h3>系统能力</h3>
+        <ul class="simple-list">
+            <li>JWT 认证和基于角色的授权</li>
+            <li>SQLite 文件数据库</li>
+            <li>自定义请求日志中间件</li>
+        </ul>
+    </article>
+</section>

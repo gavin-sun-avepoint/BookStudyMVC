@@ -1,0 +1,167 @@
+@{
+    ViewData["PageKey"] = "admin";
+}
+
+<section class="page-header">
+    <span class="eyebrow">Admin Console</span>
+    <h1>管理员工作台</h1>
+    <p>当前管理员：<strong id="admin-name">-</strong>。可在此维护学生、图书和借阅记录。</p>
+    <p class="status-text" id="admin-status"></p>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card"><strong>学生总数</strong><span id="total-students">0</span></article>
+    <article class="stat-card"><strong>图书总数</strong><span id="total-books">0</span></article>
+    <article class="stat-card"><strong>可借库存</strong><span id="available-books">0</span></article>
+    <article class="stat-card"><strong>借出中记录</strong><span id="active-records">0</span></article>
+</section>
+
+<section class="dashboard-grid">
+    <div class="section-stack">
+        <article class="card-panel">
+            <h2 class="panel-title">学生管理</h2>
+            <form id="student-form" class="grid-form">
+                <input type="hidden" name="studentId" />
+                <label>
+                    <span>学号</span>
+                    <input type="text" name="studentNumber" required />
+                </label>
+                <label>
+                    <span>姓名</span>
+                    <input type="text" name="fullName" required />
+                </label>
+                <label>
+                    <span>邮箱</span>
+                    <input type="email" name="email" />
+                </label>
+                <label>
+                    <span>电话</span>
+                    <input type="text" name="phone" />
+                </label>
+                <label>
+                    <span>院系</span>
+                    <input type="text" name="department" />
+                </label>
+                <label>
+                    <span>密码</span>
+                    <input type="password" name="password" placeholder="新建必填，编辑时留空表示不修改" />
+                </label>
+                <button class="button grid-span-2" type="submit">保存学生</button>
+            </form>
+            <p class="status-text" id="student-status"></p>
+        </article>
+
+        <article class="card-panel">
+            <h2 class="panel-title">新增图书</h2>
+            <form id="add-book-form" class="grid-form">
+                <label>
+                    <span>书名</span>
+                    <input type="text" name="title" required />
+                </label>
+                <label>
+                    <span>作者</span>
+                    <input type="text" name="author" required />
+                </label>
+                <label>
+                    <span>ISBN</span>
+                    <input type="text" name="isbn" required />
+                </label>
+                <label>
+                    <span>分类</span>
+                    <input type="text" name="category" />
+                </label>
+                <label>
+                    <span>出版社</span>
+                    <input type="text" name="publisher" />
+                </label>
+                <label>
+                    <span>库存</span>
+                    <input type="number" name="stock" min="1" value="1" required />
+                </label>
+                <label class="grid-span-2">
+                    <span>出版日期</span>
+                    <input type="date" name="publishedOn" />
+                </label>
+                <button class="button grid-span-2" type="submit">添加图书</button>
+            </form>
+            <p class="status-text" id="book-status"></p>
+        </article>
+
+        <article class="card-panel">
+            <h2 class="panel-title">登记借阅</h2>
+            <form id="borrow-form" class="stack-form">
+                <label>
+                    <span>学生</span>
+                    <select name="studentId"></select>
+                </label>
+                <label>
+                    <span>图书</span>
+                    <select name="bookId"></select>
+                </label>
+                <label>
+                    <span>应还时间</span>
+                    <input type="datetime-local" name="dueAt" required />
+                </label>
+                <label>
+                    <span>备注</span>
+                    <textarea name="notes" rows="3"></textarea>
+                </label>
+                <button class="button" type="submit">登记借阅</button>
+            </form>
+            <p class="status-text" id="borrow-status"></p>
+        </article>
+    </div>
+
+    <div class="section-stack">
+        <article class="table-card">
+            <h2 class="panel-title">学生列表</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>学号</th>
+                        <th>姓名</th>
+                        <th>院系</th>
+                        <th>邮箱</th>
+                        <th>电话</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="students-table-body"></tbody>
+            </table>
+        </article>
+
+        <article class="table-card">
+            <h2 class="panel-title">图书列表</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>书名</th>
+                        <th>作者</th>
+                        <th>ISBN</th>
+                        <th>分类</th>
+                        <th>库存</th>
+                        <th>录入人</th>
+                    </tr>
+                </thead>
+                <tbody id="books-table-body"></tbody>
+            </table>
+        </article>
+
+        <article class="table-card">
+            <h2 class="panel-title">借阅记录</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>学生</th>
+                        <th>图书</th>
+                        <th>借出时间</th>
+                        <th>应还时间</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="borrow-table-body"></tbody>
+            </table>
+        </article>
+    </div>
+</section>
